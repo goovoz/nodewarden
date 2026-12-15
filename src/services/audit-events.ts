@@ -119,7 +119,7 @@ export function auditRequestMetadata(request: Request): Record<string, unknown> 
   return {
     method: request.method,
     path: url.pathname,
-    ip: request.headers.get('CF-Connecting-IP') || request.headers.get('X-Forwarded-For') || null,
+    ip: request.headers.get('X-EdgeOne-Client-IP') || request.headers.get('CF-Connecting-IP') || request.headers.get('X-Forwarded-For') || null, // [nodewarden-fork L1] fork-patch: cdn-entry
     userAgent: request.headers.get('User-Agent') || null,
   };
 }

@@ -1,6 +1,10 @@
 name = "nodewarden"
 main = "src/index.ts"
 compatibility_date = "2024-01-01"
+# [nodewarden-fork L1] fork-patch: cdn-entry — 不再暴露默认 workers.dev / preview URL
+workers_dev = false
+preview_urls = false
+keep_vars = true
 
 [build]
 command = "npm run build"
@@ -38,3 +42,4 @@ new_sqlite_classes = [ "NotificationsHub" ]
 [[migrations]]
 tag = "v2-backup-transfer-runner"
 new_sqlite_classes = [ "BackupTransferRunner" ]
+

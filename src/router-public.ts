@@ -1,4 +1,5 @@
 import { LIMITS } from './config/limits';
+import { getPublicOrigin } from './utils/public-origin'; // [nodewarden-fork L1] fork-patch: cdn-entry
 import {
   handleAccessSend,
   handleAccessSendFile,
@@ -55,7 +56,8 @@ function isWebsiteIconProxyEnabled(env: Env): boolean {
 }
 
 function isSameOriginWriteRequest(request: Request): boolean {
-  const targetOrigin = new URL(request.url).origin;
+  // [nodewarden-fork L1] fork-patch: cdn-entry
+  const targetOrigin = getPublicOrigin(request);
   const origin = request.headers.get('Origin');
   if (origin) {
     return origin === targetOrigin;
@@ -478,7 +480,8 @@ export async function handlePublicRoute(
   if ((path === '/config' || path === '/api/config') && method === 'GET') {
     const blocked = await enforcePublicRateLimit('public-read', LIMITS.rateLimit.publicReadRequestsPerMinute);
     if (blocked) return blocked;
-    const origin = new URL(request.url).origin;
+    // [nodewarden-fork L1] fork-patch: cdn-entry
+    const origin = getPublicOrigin(request);
     return jsonResponse(buildConfigResponse(origin), 200, { 'Cache-Control': 'no-store' });
   }
 

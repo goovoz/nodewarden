@@ -1,6 +1,7 @@
 import { LIMITS } from '../config/limits';
 import { Env } from '../types';
 import { errorResponse } from './response';
+import { getPublicOrigin } from './public-origin'; // [nodewarden-fork L1] fork-patch: cdn-entry
 
 export interface DirectUploadPayload {
   body: ReadableStream;
@@ -24,7 +25,8 @@ const MULTIPART_FORMDATA_OVERHEAD_BYTES = 256 * 1024;
 export function buildDirectUploadUrl(request: Request, path: string, token: string): string {
   const version = '2023-11-03';
   const expiresAt = '2099-12-31T23:59:59Z';
-  const origin = new URL(request.url).origin;
+  // [nodewarden-fork L1] fork-patch: cdn-entry
+  const origin = getPublicOrigin(request);
   return `${origin}${path}?sv=${encodeURIComponent(version)}&se=${encodeURIComponent(expiresAt)}&token=${encodeURIComponent(token)}`;
 }
 

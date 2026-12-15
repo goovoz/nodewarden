@@ -6,6 +6,7 @@ import {
   isOfficialBitwardenDesktopOrigin,
   normalizeOrigin,
 } from './origins';
+import { getPublicOrigin } from './public-origin'; // [nodewarden-fork L1] fork-patch: cdn-entry
 
 const CORS_METHODS = 'GET, POST, PUT, DELETE, PATCH, OPTIONS';
 const DEFAULT_CORS_HEADERS = [
@@ -46,7 +47,7 @@ function getCorsPolicy(request: Request, env: Env): { allowOrigin: string | null
       : { allowOrigin: null, allowCredentials: false };
   }
   const origin = normalizeOrigin(originHeader);
-  if (origin === url.origin) {
+  if (origin === getPublicOrigin(request, url)) { // [nodewarden-fork L1] fork-patch: cdn-entry
     return { allowOrigin: origin, allowCredentials: true };
   }
   if (

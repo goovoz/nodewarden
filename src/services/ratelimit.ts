@@ -423,6 +423,8 @@ export function getClientIdentifier(request: Request): string | null {
   // 3) first item of X-Forwarded-For
   // If none are present/valid, treat client IP as unavailable.
   const candidates: Array<string | null> = [
+    // [nodewarden-fork L1] fork-patch: cdn-entry
+    request.headers.get('X-EdgeOne-Client-IP'),
     request.headers.get('CF-Connecting-IP'),
     request.headers.get('X-Real-IP'),
     request.headers.get('X-Forwarded-For')?.split(',')[0]?.trim() || null,

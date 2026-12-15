@@ -13,6 +13,7 @@ import type {
 } from '../types';
 import { base64UrlToBytes, bytesToBase64Url } from './passkey';
 import { getConfiguredWebAuthnAllowedOrigins } from './origins';
+import { getPublicOrigin } from './public-origin'; // [nodewarden-fork L1] fork-patch: cdn-entry
 
 const ACCOUNT_PASSKEY_TOKEN_TYPE = 'nodewarden.account-passkey.challenge.v1';
 const ACCOUNT_PASSKEY_TOKEN_TTL_MS = 17 * 60 * 1000;
@@ -156,7 +157,8 @@ export async function verifyAccountPasskeyToken(
 }
 
 export function getAccountPasskeyRpConfig(request: Request, env: Env): { rpId: string; rpName: string; origins: string[] } {
-  const url = new URL(request.url);
+  // [nodewarden-fork L1] fork-patch: cdn-entry
+  const url = new URL(getPublicOrigin(request));
   const configuredRpId = String(env.WEBAUTHN_RP_ID || '').trim();
   const rpId = configuredRpId || url.hostname;
   const rpName = String(env.WEBAUTHN_RP_NAME || '').trim() || DEFAULT_RP_NAME;
