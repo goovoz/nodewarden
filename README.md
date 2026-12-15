@@ -88,7 +88,7 @@ npm run deploy:kv
 在 Cloudflare 控制台为 Worker 设置环境变量（不要只写进代码仓库）：
 
 - `JWT_SECRET`：**Secret（加密）** 类型，≥32 字符随机串（或 `wrangler secret put JWT_SECRET`）
-- `WEBAUTHN_RP_ID`：明文变量，填对外主机名（示例 `vault.example.com`）
+- `WEBAUTHN_RP_ID`（可选）：明文变量，填对外主机名（示例 `vault.example.com`）；不设置时补丁会从 `X-Forwarded-Host` 自动推导，经 CDN 访问时 rpId 仍为对外域名
 
 `wrangler.toml` / `wrangler.kv.toml` 设了 `keep_vars = true`，部署时不会清掉控制台里设置的明文变量；`JWT_SECRET` 作为 Secret 也不会被部署删除。
 
