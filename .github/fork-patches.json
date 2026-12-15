@@ -1,0 +1,31 @@
+{
+  "$comment": "fork 补丁清单。main 上超出上游的提交必须带 Fork-Patch: <id>（补丁）或 Fork-Meta:（元数据）trailer。",
+  "upstream": {
+    "repo": "shuaiplus/nodewarden",
+    "branch": "main"
+  },
+  "patches": [
+    {
+      "id": "cdn-entry",
+      "status": "active",
+      "summary": "支持 CDN 反向代理入口（EdgeOne -> CF Worker）：从 X-Forwarded-Host/Proto 推导对外 origin，并优先采用 CDN 回源时携带的客户端 IP 头 X-EdgeOne-Client-IP。",
+      "rationale": "这是个人部署拓扑相关的补丁，上游默认只从 request.url 推导 origin 且 CF-Connecting-IP 在代理后是 CDN 节点地址。",
+      "trailer": "Fork-Patch: cdn-entry",
+      "detector": ".github/scripts/detect-cdn-entry.sh",
+      "touches": [
+        "src/utils/public-origin.ts",
+        "src/router-public.ts",
+        "src/utils/direct-upload.ts",
+        "src/utils/response.ts",
+        "src/utils/account-passkeys.ts",
+        "src/services/ratelimit.ts",
+        "src/services/audit-events.ts",
+        "wrangler.toml",
+        "wrangler.kv.toml"
+      ],
+      "retire_policy": "IMPLEMENTED -> archive, reset to upstream, record retirement; SUSPECT -> keep patch and warn",
+      "retired_at": null,
+      "retired_upstream_commit": null
+    }
+  ]
+}

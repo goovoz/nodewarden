@@ -1,0 +1,8 @@
+# 自有文件清单（重建 main 时保留）
+.github/fork-patches.json
+.github/fork-paths.txt
+.github/scripts/detect-cdn-entry.sh
+.github/scripts/mark-retired.py
+.github/workflows/sync-upstream.yml
+docs/FORK-PATCHES.md
+src/utils/public-origin.ts
