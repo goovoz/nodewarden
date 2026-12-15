@@ -12,7 +12,8 @@ main = 上游 main + 一串「带 Fork-Patch trailer 的补丁提交」+「Fork-
 - 补丁提交 message 必须有 `Fork-Patch: cdn-entry`
 - 元数据提交用 `Fork-Meta:`
 - 补丁改动处有 `[nodewarden-fork L1] fork-patch: cdn-entry` 锚点
-- `wrangler.toml` / `wrangler.kv.toml` 设置 `workers_dev = false` / `preview_urls = false`，避免每次 deploy 重新打开默认 workers.dev 入口
+- `wrangler.toml` / `wrangler.kv.toml` 设置 `workers_dev = false` / `preview_urls = false` / `keep_vars = true`：
+  不暴露默认 workers.dev 入口，且部署时不清掉 Cloudflare 控制台里设置的明文变量
 
 ## 补丁 cdn-entry 做了什么
 
@@ -34,7 +35,7 @@ main = 上游 main + 一串「带 Fork-Patch trailer 的补丁提交」+「Fork-
 
 - EdgeOne 规则引擎：回源请求加 `X-Forwarded-Host: vault.example.com`（以及可选 `X-Forwarded-Proto: https`）
 - EdgeOne 网络优化：回源携带客户端 IP，头名设为 `X-EdgeOne-Client-IP`
-- Cloudflare 环境变量：`WEBAUTHN_RP_ID=vault.example.com`（或依赖补丁的默认值）
+- Cloudflare 控制台环境变量：`WEBAUTHN_RP_ID=vault.example.com`（或依赖补丁的默认值）；`JWT_SECRET` 用 Secret 类型
 - EdgeOne 缓存：`/api/*`、`/identity/*`、`/notifications/*`、`/config` 不缓存
 - EdgeOne WebSocket：开启
 
