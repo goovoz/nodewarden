@@ -418,9 +418,10 @@ function isLocalRequest(request: Request): boolean {
 
 export function getClientIdentifier(request: Request): string | null {
   // Strict fallback order:
-  // 1) CF-Connecting-IP
-  // 2) X-Real-IP
-  // 3) first item of X-Forwarded-For
+  // 1) X-EdgeOne-Client-IP (CDN origin pull, fork-patch cdn-entry)
+  // 2) CF-Connecting-IP
+  // 3) X-Real-IP
+  // 4) first item of X-Forwarded-For
   // If none are present/valid, treat client IP as unavailable.
   const candidates: Array<string | null> = [
     // [nodewarden-fork L1] fork-patch: cdn-entry
